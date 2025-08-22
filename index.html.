@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Práctica de Pronunciación (Inglés y Francés)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --warn: #f59e0b;
+      --error: #ef4444;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 70% -10%, #1e293b 0%, #0b1020 60%, #050812 100%);
+      color: var(--text);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .badge {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(6px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    label {
+      color: var(--muted);
+      font-size: 13px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    select, textarea, input[type="range"] {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b1222;
+      color: var(--text);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    select:focus, textarea:focus, input[type="range"]:focus {
+      border-color: #2c3e50;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #0b1222;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.02s ease, background 0.2s ease, border-color 0.2s ease;
+      font-weight: 600;
+    }
+    button:hover {
+      background: #0d162d;
+      border-color: #2b3648;
+    }
+    button:active { transform: translateY(1px); }
+    .primary { background: linear-gradient(180deg, #1f2a42, #172038); border-color: #2b3648; }
+    .accent { background: linear-gradient(180deg, rgba(96,165,250,0.18), rgba(96,165,250,0.08)); border-color: rgba(96,165,250,0.25); }
+    .success { background: linear-gradient(180deg, rgba(52,211,153,0.18), rgba(52,211,153,0.08)); border-color: rgba(52,211,153,0.25); }
+    .danger { background: linear-gradient(180deg, rgba(239,68,68,0.18), rgba(239,68,68,0.08)); border-color: rgba(239,68,68,0.25); }
+    .warn { background: linear-gradient(180deg, rgba(245,158,11,0.18), rgba(245,158,11,0.08)); border-color: rgba(245,158,11,0.25); }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .chip {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0b1222;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: #2b3648; color: var(--text); }
+    .meter {
+      height: 10px;
+      border-radius: 999px;
+      background: #0b1222;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #60a5fa);
+      transition: width 0.1s linear;
+    }
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .output {
+      display: grid;
+      gap: 12px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: #0b1222;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .kpi {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0b1222;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .muted { color: var(--muted); }
+    footer { margin-top: 22px; font-size: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Coach de Pronunciación</h1>
+      <div class="badge">TTS + Reconocimiento de voz (si disponible)</div>
+    </header>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="row">
+          <div style="flex:1; min-width: 220px;">
+            <label for="language">Idioma</label>
+            <select id="language" aria-label="Idioma">
+              <option value="en">Inglés</option>
+              <option value="fr">Francés</option>
+            </select>
+          </div>
+          <div style="flex:1; min-width: 240px;">
+            <label for="voice">Voz</label>
+            <select id="voice" aria-label="Voz"></select>
+          </div>
+          <div style="flex:1; min-width: 180px;">
+            <label for="rate">Velocidad de lectura: <span id="rateVal">1.0x</span></label>
+            <input id="rate" type="range" min="0.6" max="1.4" step="0.05" value="1.0" />
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label for="text">Texto a practicar</label>
+          <textarea id="text" placeholder="Escribe o elige una frase de ejemplo...">How are you doing today?</textarea>
+          <div id="exampleChips" class="chips"></div>
+        </div>
+
+        <div class="controls" style="margin-top:12px;">
+          <button id="btnListen" class="accent">Escuchar</button>
+          <button id="btnListenSlow" class="primary">Escuchar lento</button>
+          <button id="btnRecord" class="success">Grabar pronunciación</button>
+          <button id="btnStop" class="danger" disabled>Detener</button>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div class="row" style="align-items:center;">
+            <div class="small">Nivel de entrada del micrófono</div>
+            <div class="pill" id="recStatus">Inactivo</div>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <div class="meter-fill" id="meterFill"></div>
+          </div>
+          <div class="small muted">Consejo: habla claramente, a volumen moderado y en un ambiente silencioso.</div>
+        </div>
+      </section>
+
+      <section class="panel output">
+        <div>
+          <label>Texto reconocido</label>
+          <div id="recognizedText" class="mono">—</div>
+        </div>
+        <div class="kpi">
+          <div class="pill">Confianza ASR: <span id="confidence">—</span></div>
+          <div class="pill">Similitud (caracteres): <span id="charSim">—</span></div>
+          <div class="pill">Similitud (palabras): <span id="wordSim">—</span></div>
+        </div>
+        <div>
+          <label>Diferencias</label>
+          <div id="diffHints" class="mono">—</div>
+        </div>
+        <div class="small muted" id="supportNote"></div>
+      </section>
+    </div>
+
+    <footer>
+      Privacidad: el procesamiento ocurre en tu navegador. El reconocimiento de voz (si está disponible) es provisto por tu navegador y puede usar servicios de terceros del fabricante. No se envían datos a ningún servidor de esta página.
+    </footer>
+  </div>
+
+  <script>
+    // Utilidades de texto
+    const stripDiacritics = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '');
+    const normalize = s => stripDiacritics(String(s || '').toLowerCase().trim())
+      .replace(/[\u2018\u2019']/g, "'")
+      .replace(/[^a-zà-ÿ0-9' -]+/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    function levenshtein(a, b) {
+      // Distancia Levenshtein (caracteres)
+      a = a || ''; b = b || '';
+      const m = a.length, n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = new Array(n + 1);
+      for (let j = 0; j <= n; j++) dp[j] = j;
+      for (let i = 1; i <= m; i++) {
+        let prev = dp[0];
+        dp[0] = i;
+        for (let j = 1; j <= n; j++) {
+          const tmp = dp[j];
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[j] = Math.min(
+            dp[j] + 1,        // deletion
+            dp[j - 1] + 1,    // insertion
+            prev + cost       // substitution
+          );
+          prev = tmp;
+        }
+      }
+      return dp[n];
+    }
+
+    function wordLevenshtein(aWords, bWords) {
+      // Distancia Levenshtein a nivel de palabras
+      const m = aWords.length, n = bWords.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = aWords[i - 1] === bWords[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[m][n];
+    }
+
+    function similarityScore(a, b) {
+      const A = normalize(a), B = normalize(b);
+      if (!A && !B) return 1;
+      const dist = levenshtein(A, B);
+      const denom = Math.max(A.length, B.length) || 1;
+      return 1 - (dist / denom);
+    }
+
+    function wordSimilarity(a, b) {
+      const A = normalize(a), B = normalize(b);
+      const aW = A ? A.split(' ') : [];
+      const bW = B ? B.split(' ') : [];
+      if (aW.length === 0 && bW.length === 0) return 1;
+      const dist = wordLevenshtein(aW, bW);
+      const denom = Math.max(aW.length, bW.length) || 1;
+      return 1 - (dist / denom);
+    }
+
+    function diffHints(target, heard) {
+      const T = normalize(target), H = normalize(heard);
+      if (!T && !H) return '—';
+      if (!H) return 'No se reconoció audio. Intenta hablar más cerca del micrófono.';
+      if (!T) return 'No hay texto objetivo. Escribe o elige una frase.';
+
+      const tWords = T.split(' ');
+      const hWords = H.split(' ');
+      const missing = tWords.filter(w => !hWords.includes(w));
+      const extra = hWords.filter(w => !tWords.includes(w));
+      let out = [];
+      if (missing.length) out.push('Posibles faltantes: ' + [...new Set(missing)].join(', '));
+      if (extra.length) out.push('Palabras extra: ' + [...new Set(extra)].join(', '));
+      if (!out.length) out.push('¡Muy bien! Coincidencia alta o exacta.');
+      return out.join(' | ');
+    }
+
+    // Frases de ejemplo por idioma
+    const EXAMPLES = {
+      en: [
+        "How are you doing today?",
+        "Could you please repeat that?",
+        "I would like a cup of coffee, please.",
+        "Where is the nearest train station?",
+        "This is a beautiful day."
+      ],
+      fr: [
+        "Comment allez-vous aujourd'hui ?",
+        "Pouvez-vous répéter, s'il vous plaît ?",
+        "Je voudrais une tasse de café, s'il vous plaît.",
+        "Où est la gare la plus proche ?",
+        "C'est une belle journée."
+      ],
+    };
+
+    // Elementos UI
+    const languageSel = document.getElementById('language');
+    const voiceSel = document.getElementById('voice');
+    const rateInput = document.getElementById('rate');
+    const rateVal = document.getElementById('rateVal');
+    const textArea = document.getElementById('text');
+    const exampleChips = document.getElementById('exampleChips');
+    const btnListen = document.getElementById('btnListen');
+    const btnListenSlow = document.getElementById('btnListenSlow');
+    const btnRecord = document.getElementById('btnRecord');
+    const btnStop = document.getElementById('btnStop');
+    const meterFill = document.getElementById('meterFill');
+    const recStatus = document.getElementById('recStatus');
+    const recognizedText = document.getElementById('recognizedText');
+    const confidenceEl = document.getElementById('confidence');
+    const charSimEl = document.getElementById('charSim');
+    const wordSimEl = document.getElementById('wordSim');
+    const diffHintsEl = document.getElementById('diffHints');
+    const supportNote = document.getElementById('supportNote');
+
+    // Estado
+    let voices = [];
+    let currentStream = null;
+    let analyser = null;
+    let rafId = null;
+    let isRecording = false;
+
+    // TTS: cargar voces
+    function populateVoices() {
+      voices = speechSynthesis.getVoices();
+      refreshVoiceOptions();
+    }
+    function refreshVoiceOptions() {
+      const lang = languageSel.value; // 'en' o 'fr'
+      const filtered = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+      voiceSel.innerHTML = '';
+      const preferredOrder = lang === 'en'
+        ? ['en-US', 'en-GB', 'en-CA', 'en-AU']
+        : ['fr-FR', 'fr-CA', 'fr-BE', 'fr-CH'];
+
+      // Ordenar: coincidir exacto primero, luego resto
+      filtered.sort((a, b) => {
+        const ai = preferredOrder.indexOf(a.lang);
+        const bi = preferredOrder.indexOf(b.lang);
+        const aval = ai === -1 ? 999 : ai;
+        const bval = bi === -1 ? 999 : bi;
+        if (aval !== bval) return aval - bval;
+        return a.name.localeCompare(b.name);
+      });
+
+      const list = filtered.length ? filtered : voices; // fallback a todas si no hay coincidencia
+      list.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} — ${v.lang}`;
+        voiceSel.appendChild(opt);
+      });
+      if (!list.length) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'No hay voces disponibles';
+        voiceSel.appendChild(opt);
+      }
+    }
+    speechSynthesis.onvoiceschanged = populateVoices;
+    // En algunos navegadores, llamar getVoices() una vez ayuda a disparar voiceschanged
+    populateVoices();
+
+    // Frases de ejemplo
+    function renderExamples() {
+      const lang = languageSel.value;
+      exampleChips.innerHTML = '';
+      (EXAMPLES[lang] || []).forEach(phrase => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'chip';
+        chip.textContent = phrase;
+        chip.addEventListener('click', () => {
+          textArea.value = phrase;
+        });
+        exampleChips.appendChild(chip);
+      });
+      if (!textArea.value.trim()) {
+        textArea.value = (EXAMPLES[lang] && EXAMPLES[lang][0]) || '';
+      }
+    }
+
+    languageSel.addEventListener('change', () => {
+      refreshVoiceOptions();
+      renderExamples();
+      // Nota para soporte ASR
+      updateSupportNote();
+    });
+
+    rateInput.addEventListener('input', () => {
+      rateVal.textContent = `${parseFloat(rateInput.value).toFixed(2)}x`;
+    });
+
+    function speakText(rate=1.0) {
+      const text = textArea.value.trim();
+      if (!text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const selectedName = voiceSel.value;
+      const v = voices.find(v => v.name === selectedName);
+      if (v) utter.voice = v;
+      utter.lang = (v && v.lang) || (languageSel.value === 'fr' ? 'fr-FR' : 'en-US');
+      utter.rate = rate;
+      utter.pitch = 1.0;
+      utter.onstart = () => { btnListen.disabled = true; btnListenSlow.disabled = true; };
+      utter.onend = () => { btnListen.disabled = false; btnListenSlow.disabled = false; };
+      speechSynthesis.speak(utter);
+    }
+
+    btnListen.addEventListener('click', () => speakText(parseFloat(rateInput.value)));
+    btnListenSlow.addEventListener('click', () => speakText(Math.max(0.6, parseFloat(rateInput.value) - 0.25)));
+
+    // Mic level visual (no grabamos audio manualmente, sólo medimos nivel mientras el ASR corre)
+    async function startMeter() {
+      try {
+        currentStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = ctx.createMediaStreamSource(currentStream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        function tick() {
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const level = sum / data.length; // 0-255
+          const pct = Math.min(100, Math.max(0, (level / 255) * 100));
+          meterFill.style.width = pct.toFixed(1) + '%';
+          rafId = requestAnimationFrame(tick);
+        }
+        tick();
+      } catch (err) {
+        console.warn('No se pudo iniciar el medidor de micrófono:', err);
+      }
+    }
+    function stopMeter() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      meterFill.style.width = '0%';
+      if (currentStream) {
+        currentStream.getTracks().forEach(t => t.stop());
+        currentStream = null;
+      }
+      analyser = null;
+    }
+
+    // Reconocimiento de voz (ASR)
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 5;
+    }
+
+    function updateSupportNote() {
+      if (!SpeechRecognition) {
+        supportNote.textContent = 'Reconocimiento de voz no soportado en este navegador. Usa Chrome/Edge para habilitar la comparación automática. La síntesis (Escuchar) sí funciona.';
+      } else {
+        supportNote.textContent = 'El reconocimiento usa el idioma seleccionado. Los resultados dependen del motor del navegador.';
+      }
+    }
+    updateSupportNote();
+
+    function setRecordingUI(active) {
+      isRecording = active;
+      recStatus.textContent = active ? 'Grabando…' : 'Inactivo';
+      recStatus.style.color = active ? '#34d399' : '';
+      btnRecord.disabled = active;
+      btnStop.disabled = !active;
+    }
+
+    function evaluatePronunciation(target, candidates) {
+      // Elige la alternativa más parecida al objetivo
+      let best = { transcript: '', confidence: 0, charSim: -1, wordSim: -1 };
+      const list = candidates && candidates.length ? candidates : [{ transcript: '', confidence: 0 }];
+      for (const alt of list) {
+        const charSim = similarityScore(target, alt.transcript);
+        const wordSim = wordSimilarity(target, alt.transcript);
+        const score = (charSim + wordSim) / 2 + (alt.confidence || 0) * 0.1; // ponderación ligera de confianza
+        if (score > ((best._score)||-1)) {
+          best = { ...alt, charSim, wordSim, _score: score };
+        }
+      }
+      return best;
+    }
+
+    function fmtPct(x) {
+      if (x == null || isNaN(x)) return '—';
+      return (x * 100).toFixed(0) + '%';
+    }
+    function fmtConf(c) {
+      if (c == null || isNaN(c)) return '—';
+      return (c * 100).toFixed(0) + '%';
+    }
+
+    let endTimeout = null;
+
+    btnRecord.addEventListener('click', async () => {
+      if (!recognition) { alert('Tu navegador no soporta reconocimiento de voz.'); return; }
+      // Configurar idioma
+      recognition.lang = languageSel.value === 'fr' ? 'fr-FR' : 'en-US';
+      recognizedText.textContent = 'Escuchando…';
+      confidenceEl.textContent = '—';
+      charSimEl.textContent = '—';
+      wordSimEl.textContent = '—';
+      diffHintsEl.textContent = '—';
+      setRecordingUI(true);
+      await startMeter();
+
+      recognition.onresult = (evt) => {
+        const res = evt.results[0];
+        const alts = [];
+        for (let i = 0; i < res.length; i++) {
+          alts.push({ transcript: res[i].transcript, confidence: res[i].confidence || 0 });
+        }
+        const target = textArea.value;
+        const best = evaluatePronunciation(target, alts);
+        recognizedText.textContent = best.transcript || '—';
+        confidenceEl.textContent = fmtConf(best.confidence);
+        charSimEl.textContent = fmtPct(best.charSim);
+        wordSimEl.textContent = fmtPct(best.wordSim);
+        diffHintsEl.textContent = diffHints(target, best.transcript);
+      };
+
+      recognition.onerror = (evt) => {
+        console.warn('ASR error:', evt.error);
+        recognizedText.textContent = `Error: ${evt.error}`;
+        confidenceEl.textContent = '—';
+        charSimEl.textContent = '—';
+        wordSimEl.textContent = '—';
+        diffHintsEl.textContent = '—';
+      };
+
+      recognition.onend = () => {
+        setRecordingUI(false);
+        stopMeter();
+        if (endTimeout) { clearTimeout(endTimeout); endTimeout = null; }
+      };
+
+      try {
+        recognition.start();
+        // Failsafe: detener después de 10s por si no dispara onend
+        endTimeout = setTimeout(() => {
+          try { recognition.stop(); } catch {}
+        }, 10000);
+      } catch (err) {
+        console.error('No se pudo iniciar el reconocimiento:', err);
+        setRecordingUI(false);
+        stopMeter();
+      }
+    });
+
+    btnStop.addEventListener('click', () => {
+      if (recognition && isRecording) {
+        try { recognition.stop(); } catch {}
+      }
+    });
+
+    // Inicializar UI
+    renderExamples();
+
+    // Accesos rápidos
+    textArea.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'enter') {
+        e.preventDefault();
+        speakText(parseFloat(rateInput.value));
+      }
+    });
+  </script>
+</body>
+</html>
